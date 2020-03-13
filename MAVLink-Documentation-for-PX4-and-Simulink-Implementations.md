@@ -4,6 +4,7 @@
 MAVLink is a Serial communication protocol used for small unmanned vehicles. It is mostly used for commu-
 nication between Ground Control Stations and Unmanned vehicles, and it is possible to identify what vehicle
 and what subsystem of the vehicle is sending information.
+
 The libraries and blocks developed in this work allows communication between any PC running Simulink in Real
 time, PX4 running simulink generated code with the PX4 code embedded support Package and PC running
 Ground control software as Mission planner.
@@ -23,8 +24,7 @@ it will be the key information to create a package:
 
 
 
-The le common.xml (https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.
-0/common.xml)contains the denition of each of the messages for its identication as long with the characteristics
+The file common.xml ([https://github.com/mavlink/mavlink/blob/master/message_definitions/v1. 0/common.xml](https://github.com/mavlink/mavlink/blob/master/message_definitions/v1. 0/common.xml))contains the denition of each of the messages for its identication as long with the characteristics
 of the data in the payload.
 
 Mavlink Encode and Decode Blocks for Simulink integration:
