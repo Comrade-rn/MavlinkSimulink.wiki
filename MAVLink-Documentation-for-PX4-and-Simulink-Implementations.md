@@ -24,19 +24,18 @@ it will be the key information to create a package:
 
 
 
-The file common.xml ([https://github.com/mavlink/mavlink/blob/master/message_definitions/v1. 0/common.xml](https://github.com/mavlink/mavlink/blob/master/message_definitions/v1. 0/common.xml))contains the denition of each of the messages for its identication as long with the characteristics
-of the data in the payload.
+The file common.xml [https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml](https://github.com/mavlink/mavlink/blob/master/message_definitions/v1.0/common.xml) contains the definition of each of the messages for its identification as long with the characteristics of the data in the payload.
 
-Mavlink Encode and Decode Blocks for Simulink integration:
+## Mavlink Encode and Decode Blocks for Simulink integration:
 
 This section will describe the structure of the designed blocks for encode and decode and a method to integrate
 the developed MAVlink protocol in the Simulink environment. These blocks can be used in any application
 that requires code generation.
 
-Simulink Blocks to Encode MAVLink messages:
+## Simulink Blocks to Encode MAVLink messages:
 
-NOTE: This method is supported for embedded code generation in Simulink. It is compatible with PX4 code
-building.
+### NOTE: This method is supported for embedded code generation in Simulink. It is compatible with PX4 code
+### building.
 
 The Encoding procedure uses basics blocks of Simulink to create the Stream of binaries following the Mavlink
 format. This method requires a medium knowledge in binary or HEX operations to understand how a MAVLink
