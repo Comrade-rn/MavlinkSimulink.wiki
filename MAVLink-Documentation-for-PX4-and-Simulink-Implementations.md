@@ -34,8 +34,7 @@ that requires code generation.
 
 ## Simulink Blocks to Encode MAVLink messages:
 
-### NOTE: This method is supported for embedded code generation in Simulink. It is compatible with PX4 code
-### building.
+### NOTE: This method is supported for embedded code generation in Simulink. It is compatible with PX4 code building.
 
 The Encoding procedure uses basics blocks of Simulink to create the Stream of binaries following the Mavlink
 format. This method requires a medium knowledge in binary or HEX operations to understand how a MAVLink
@@ -45,42 +44,43 @@ structure of the blocks and how to create a new encoding block for a new or cust
 The structure of the header is described as follows:
 
 * Packet Start: A Mavlink message starts with the number 254 or 0xFE in hex.
-• Payload Length: Specifies the number of bytes that the payload will have. This number can be
+* Payload Length: Specifies the number of bytes that the payload will have. This number can be
 calculated by adding the number of bytes of each element of the payload. The number of bytes of each
 element depends on its format. This is referenced in the Table.2
-• Packet Sequence: The Encoding procedure is set up to count how many times the packet has been sent
+* Packet Sequence: The Encoding procedure is set up to count how many times the packet has been sent
 until 254 and resets. This gives a clue to the receiver if all sequential packets where received or a packet
 was lost or discarded in the process.
-• System ID: This number is the Identication Number of the system that is encoding the packet. This
+* System ID: This number is the Identification Number of the system that is encoding the packet. This
 helps to identify the source of the packet in a network of multiple devices communicating using the
 Mavlink protocol.
-• Component ID: This number is the identication number of a component within a system. It helps to
+* Component ID: This number is the identification number of a component within a system. It helps to
 identify what component of a system emitted the packet if various component on the same devices use
 Mavlink.
-• Message ID: This is the Identication Number of the type of message that is going to be created.
+* Message ID: This is the identification Number of the type of message that is going to be created.
 Mavlink has different messages each one with its own ID like local position,attitude,RC raw, hearth
 beat,IMU raw, etc
 
-The structure of the payload varies depending of the message that is going to be created. The main consid-
-erations here are the number of elements and the format of each elements. This will dene the number of
+The structure of the payload varies depending of the message that is going to be created. The main considerations here are the number of elements and the format of each elements. This will define the number of
 bytes.
+
 After the payload, two additional bytes are attached by a process called Cyclic Redundancy check (CRC). The
 CRC is and error detecting algorithm used to guarantee the integrity of the packet by the receiver. This process
 will be explained in detail in the next section.
 
 
-Create Encode message block for specic message in Simulink:
+### Create Encode message block for specic message in Simulink:
 
 1. Create the mavlink header. It follows the same structure for every message but the payload length and
 Message ID are unique values for each message. These values can be found in the respective .h header
-le of the message in the mavlink library. For example, this is how the mavlink msg attitude.h looks like:
+le of the message in the mavlink library. For example, this is how the mavlink_msg_attitude.h looks like:
 
 
 
-From here it is posible to extract all the information needed:
-The MAVLINK MSG ID ATTITUDE contains the Message ID = 30.
-The MAVLINK MSG ID ATTITUDE LEN contains the Payload Lenght = 28.
-The MAVLINK MSG ID ATTITUDE CRC contains the CRC EXTRA Attitude = 39.
+
+From here it is possible to extract all the information needed:
+The MAVLINK_MSG_ID_ATTITUDE contains the Message ID = 30.
+The MAVLINK_MSG_ID_ATTITUDE LEN contains the Payload Length = 28.
+The MAVLINK_MSG_ID_ATTITUDE CRC contains the CRC EXTRA Attitude = 39.
 Replace these values in the header section of the simulink block.
 
 
