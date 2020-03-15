@@ -190,12 +190,64 @@ identification of the message ID once a start packet (254) is detected. Since th
 messages is already known, the only thing needed is to compare the header to verify if the message detected is
 the one expected and then check its integrity comparing the CRC bytes received with ones calculated.
 
-`gkd
-gd[]gdgadgfdggdf
-d
-g
-ad
-g`
+`%% Decode process ---------------------------------------------------------
+2 while a<230
+3 if (SM==0 && Stream(a)==254)
+4
+5 %Tells if a message is being read
+6 SM=1;
+7 %Read header ID 0xFE (254) if detected
+8 PL=Stream(a+1); %Read Payload
+9 SysID=Stream(a+3); %Read System ID
+10 CompID=Stream(a+4); %Read ComponentID
+11 ID=Stream(a+5); %Read Message ID
+12
+13 % Decode heartbeat-------------------------------------------------
+14 % Check if message started and compare ID, payload matches and flag is empty
+15 if (SM== 1 && ID==0 && PL==9 && FHB==0) %MAIN COMPARATOR---------------------------
+16 %Reads the Package and adds the CRC extra
+17 PKG=[Stream(a+1:a+14)' CRC HB];
+18
+19 %Extract CRC bytes from incoming MSG
+20 CRC1 R=Stream(a+15);
+21 CRC2 R=Stream(a+16);
+22
+23 %Convert Package in binary stream
+24 PKG=de2bi(PKG,8,'left-msb');
+25
+26 %Prealocatting binary Stream
+27 PKG bin=zeros(1,15*8);
+28 PKG bin(1:8)=PKG(1,:);
+29 for b=2:15
+30 PKG bin(b*8-7:b*8)= PKG(b,:);
+31 end
+32
+33 %Calculates CRC with received Package
+34 CRC=CRC def(logical(PKG bin'));
+35
+36 CRC=CRC';
+37 CRC2 C=bi2de(CRC(end-15:end-8),'left-msb');
+38 CRC1 C=bi2de(CRC(end-7:end),'left-msb');
+39
+40 %Compares CRC received with Calculated for MSG integrity
+41 if (CRC1 R==CRC1 C && CRC2 R==CRC2 C)
+42 heartbeat=Stream(a+6:a+14);
+43 SM=0;
+44 FHB=1;
+45 else
+46 SM=0;
+47 a=a+1;
+48 end
+49 else
+50 a=a+1;
+51 SM=0;
+52 end %END MAIN COMPARATOR-----------------------------------------------------------
+53 else
+54 a=a+1;
+55 SM=0;
+56 end
+57 end
+8`
 
 
 For each case, if a start packet, ID and payload were successfully detected and the CRC received and
